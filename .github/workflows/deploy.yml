@@ -1,1 +1,22 @@
-name: terraform+git
+name: terra-form-github
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout-repository
+        uses: actions/checkout@v4
+
+      - name: setup-terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: initialize-terraform
+        run: terraform init
+
+      - name: validate-terraform
+        run: terraform validate
